@@ -12,7 +12,10 @@
 <meta property="og:title" content="La tienda · Caballeros Norte">
 <meta property="og:description" content="Cortes con diseño, barba y mascarilla en Bello Horizonte. Todos los días de 8 a. m. a 9 p. m. Reserva por WhatsApp.">
 <meta property="og:url" content="https://caballeros-norte.pages.dev/tienda.html">
-<meta property="og:image" content="https://caballeros-norte.pages.dev/img/sillas-equipo.jpg">
+<meta property="og:image" content="https://caballeros-norte.pages.dev/img/vista-previa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="canonical" href="https://caballeros-norte.pages.dev/tienda.html">
 <meta name="theme-color" content="#0c0c0e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -56,19 +59,41 @@ nav ul a:hover{opacity:1}
 .cabecera.solid nav ul a:hover{color:var(--ink)}
 nav .btn{min-height:42px;padding:0 20px;font-size:15px}
 @media(max-width:820px){nav ul{display:none}nav .btn{margin-left:auto}}
+.menu-btn{display:none;margin-left:auto;width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(255,255,255,.55);background:rgba(0,0,0,.25);backdrop-filter:blur(4px);color:#fff;cursor:pointer;place-items:center;padding:0}
+.menu-btn span{display:block;width:18px;height:2px;background:currentColor;border-radius:2px;position:relative;transition:transform .25s,background .25s}
+.menu-btn span::before,.menu-btn span::after{content:"";position:absolute;left:0;width:18px;height:2px;background:currentColor;border-radius:2px;transition:transform .25s,top .25s}
+.menu-btn span::before{top:-6px}.menu-btn span::after{top:6px}
+.cabecera.abierto .menu-btn span{background:transparent}
+.cabecera.abierto .menu-btn span::before{top:0;transform:rotate(45deg)}
+.cabecera.abierto .menu-btn span::after{top:0;transform:rotate(-45deg)}
+@media(max-width:820px){
+ .menu-btn{display:grid}
+ nav .btn{display:none}
+ nav ul{display:flex;position:fixed;inset:0;z-index:-1;flex-direction:column;justify-content:center;gap:6px;margin:0;padding:90px max(8vw,24px) 40px;background:#0c0c0e;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+ nav ul a{display:block;font-family:"DM Serif Display",serif;font-size:clamp(34px,9vw,44px);color:var(--ink)!important;text-shadow:none!important;opacity:1;padding:6px 0}
+ nav ul li.reservar-m{margin-top:22px}
+ nav ul li.reservar-m a{font-family:Inter,sans-serif;font-size:17px;font-weight:600;display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border-radius:999px;background:var(--ink);color:#0c0c0e!important}
+ .cabecera.abierto nav ul{opacity:1;visibility:visible}
+ .cabecera.abierto nav{background:transparent!important;border-bottom-color:transparent!important;backdrop-filter:none!important}
+}
+@media(min-width:821px){nav ul li.reservar-m{display:none}}
+.menu-abierto .wa{display:none!important}
+
 </style>
 <div class="cabecera solid" id="cabecera">
   <nav aria-label="Principal">
     <div class="wrap">
-      <a class="brand" href="index.html"><img src="img/logo.png" alt="">Caballeros Norte</a>
-      <ul>
-        <li><a href="index.html#servicios">Servicios</a></li>
-        <li><a href="index.html#promos">Promos</a></li>
-        <li><a href="index.html#trabajos">Trabajos</a></li>
+      <a class="brand" href="./"><img src="img/logo.png" alt="">Caballeros Norte</a>
+      <ul id="menuLista">
+        <li><a href="./#servicios">Servicios</a></li>
+        <li><a href="./#promos">Promos</a></li>
+        <li><a href="./#trabajos">Trabajos</a></li>
         <li><a href="tienda.html" aria-current="page" style="color:var(--ink)">Tienda</a></li>
-        <li><a href="index.html#visitanos">Visítanos</a></li>
+        <li><a href="./#visitanos">Visítanos</a></li>
+        <li class="reservar-m"><a class="js-wa" href="./#visitanos">Reservar por WhatsApp</a></li>
       </ul>
-      <a class="btn js-wa" href="index.html#visitanos">Reservar</a>
+      <a class="btn js-wa" href="./#visitanos">Reservar</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Abrir el menú" aria-expanded="false" aria-controls="menuLista"><span></span></button>
     </div>
   </nav>
 </div>
@@ -109,10 +134,10 @@ nav .btn{min-height:42px;padding:0 20px;font-size:15px}
     <div class="ropa" id="ropa"></div>
     <div class="vacio" id="vacio">
       <p style="margin:0">Estamos subiendo las prendas. Mientras tanto, escríbenos y te mandamos fotos de lo que hay.</p>
-      <a class="btn js-wa" href="index.html#visitanos">Preguntar por WhatsApp</a>
+      <a class="btn js-wa" href="./#visitanos">Preguntar por WhatsApp</a>
     </div>
     <p class="nota-t" id="notaT" hidden>Los precios pueden cambiar. Confirma disponibilidad por WhatsApp antes de ir.</p>
-    <div class="center"><a class="volver" href="index.html">&larr; Volver a la barbería</a></div>
+    <div class="center"><a class="volver" href="./">&larr; Volver a la barbería</a></div>
   </div>
 </main>
 <style>
@@ -129,7 +154,7 @@ footer .wrap{flex-direction:column;justify-content:center;text-align:center}
 </style>
 <footer>
   <div class="wrap">
-    <a class="brand" href="index.html"><img src="img/logo.png" alt="">Caballeros Norte</a>
+    <a class="brand" href="./"><img src="img/logo.png" alt="">Caballeros Norte</a>
     <div class="redes">
       <a class="soc" href="https://www.instagram.com/caballerosnorte_barber/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
       <a class="soc" href="https://www.tiktok.com/@barber_norte5" target="_blank" rel="noopener" aria-label="TikTok"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.3 4.4 5 4.6"/></svg></a>
@@ -137,7 +162,7 @@ footer .wrap{flex-direction:column;justify-content:center;text-align:center}
     <span>Diseño y desarrollo: <a href="https://github.com/KarenOsorio14" target="_blank" rel="noopener">Karen Osorio</a></span>
   </div>
 </footer>
-<a class="wa js-wa" href="index.html#visitanos" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.1-.3z"/></svg></a>
+<a class="wa js-wa" href="./#visitanos" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.1-.3z"/></svg></a>
 <script>
 const SISTEMA = 'https://script.google.com/macros/s/AKfycbw-i5iocqY86GqfZEyY8Zz6EUEMnpQoNSRS5rQxXfthmC5Gg7KFW0pGRLtf3vxdwcCf/exec';
 const WHATSAPP = '573124273157';  // el mismo número de index.html
@@ -188,6 +213,17 @@ const WHATSAPP = '573124273157';  // el mismo número de index.html
     $('vacio').hidden = true; $('notaT').hidden = false;
   }).catch(() => {});
 }
+</script>
+<script>
+// Menú del celular: abre y cierra con el botón de tres rayitas
+(function(){
+  const cab=document.getElementById('cabecera'),btn=document.getElementById('menuBtn');
+  if(!cab||!btn)return;
+  const poner=v=>{cab.classList.toggle('abierto',v);btn.setAttribute('aria-expanded',v);document.documentElement.style.overflow=v?'hidden':'';document.documentElement.classList.toggle('menu-abierto',v);};
+  btn.addEventListener('click',()=>poner(!cab.classList.contains('abierto')));
+  cab.querySelectorAll('nav ul a').forEach(a=>a.addEventListener('click',()=>poner(false)));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')poner(false);});
+})();
 </script>
 </body>
 </html>
