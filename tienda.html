@@ -21,31 +21,28 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0c0c0e;--bg2:#141417;--card:#1b1b1f;--line:#2a2a30;--ink:#f1ede4;--soft:#a6a29a;--blue:#f1ede4;--blue2:#cfc9bd}
+:root{color-scheme:dark;--bg:#0c0c0e;--bg2:#141417;--card:#1b1b1f;--line:#2a2a30;--ink:#f1ede4;--soft:#a6a29a;--acento:#f1ede4;--acento2:#cfc9bd}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
 img{max-width:100%;display:block}
 a{color:inherit}
-h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;margin:0;letter-spacing:-.01em;text-wrap:balance}
+h1,h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;margin:0;letter-spacing:-.01em;text-wrap:balance}
+h3{font-family:Inter,system-ui,sans-serif;font-weight:600;line-height:1.25;margin:0}
 h2{font-size:clamp(36px,5vw,52px)}
 .band{padding-block:clamp(64px,9vw,120px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1180px;margin:0 auto}
 .center{text-align:center}
 .sub{color:var(--soft);font-size:17px;max-width:36em;margin:14px auto 0}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 28px;border-radius:999px;background:var(--blue);color:#0c0c0e;font-weight:600;text-decoration:none;border:0;cursor:pointer;font:600 16px Inter,sans-serif;transition:transform .2s,box-shadow .2s,background .2s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 28px;border-radius:999px;background:var(--acento);color:#0c0c0e;font-weight:600;text-decoration:none;border:0;cursor:pointer;font:600 16px Inter,sans-serif;transition:transform .2s,box-shadow .2s,background .2s}
 .btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(241,237,228,.18)}
 .btn.ghost{background:transparent;border:1.5px solid #55535a;color:var(--ink)}
 .btn.ghost:hover{border-color:var(--ink);box-shadow:none}
-.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--blue2);outline-offset:3px}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--acento2);outline-offset:3px}
 @supports (animation-timeline:view()){.rise{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 35%}}
 @keyframes rise{from{opacity:.35;transform:translateY(30px)}to{opacity:1;transform:none}}
 @keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-</style>
-</head>
-<body>
-<style>
 .cabecera{position:fixed;top:0;left:0;right:0;z-index:30}
 nav{padding-inline:max(5vw,16px);background:transparent;border-bottom:1px solid transparent;transition:background .35s,border-color .35s,backdrop-filter .35s}
 .cabecera.solid nav{background:rgba(12,12,14,.94);backdrop-filter:blur(12px);border-bottom-color:rgba(255,255,255,.07)}
@@ -78,8 +75,42 @@ nav .btn{min-height:42px;padding:0 20px;font-size:15px}
 }
 @media(min-width:821px){nav ul li.reservar-m{display:none}}
 .menu-abierto .wa{display:none!important}
-
+[hidden]{display:none!important}
+.filtros{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:30px}
+.filtros button{min-height:40px;padding:0 18px;border-radius:999px;border:1.5px solid #55535a;background:transparent;color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}
+.filtros button.on{background:var(--ink);color:#0c0c0e;border-color:var(--ink)}
+.ropa{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:30px}
+.prenda{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.prenda .im{aspect-ratio:4/5;background:#ece8e0}
+.prenda .im img{width:100%;height:100%;object-fit:cover}
+.prenda .tx{padding:16px 18px 18px;display:flex;flex-direction:column;gap:4px;flex:1}
+.prenda .tp{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.prenda h3{font-size:17px}
+.prenda .pr{font-family:"DM Serif Display",serif;font-size:24px}
+.prenda .dt{font-size:14px;color:var(--soft);margin:0;flex:1}
+.prenda .go{margin-top:10px;align-self:flex-start;font-size:14px;font-weight:600;color:var(--ink);text-decoration:none;padding:9px 16px;border:1.5px solid #55535a;border-radius:999px;transition:background .2s,color .2s}
+.prenda .go:hover{background:var(--ink);color:var(--bg)}
+@media(max-width:980px){.ropa{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.ropa{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.prenda .tx{padding:12px}.prenda h3{font-size:18px}.prenda .pr{font-size:20px}.prenda .go{padding:8px 14px;font-size:13px}.wa-l{display:none}}
+.tienda-top{padding-top:clamp(120px,14vw,170px)}
+.vacio{text-align:center;color:var(--soft);margin:40px auto 0;max-width:520px;padding:34px 24px;border:1px dashed var(--line);border-radius:20px}
+.vacio .btn{margin-top:18px}
+.volver{display:inline-flex;margin-top:40px;color:var(--soft);font-size:15px;text-decoration:none}
+.volver:hover{color:var(--ink)}
+.nota-t{text-align:center;color:var(--soft);font-size:14px;margin:34px 0 0}
+footer{background:#08080a;border-top:1px solid rgba(255,255,255,.06);padding:44px max(5vw,16px) 96px;color:var(--soft);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px 32px;justify-content:space-between;align-items:center}
+footer a{color:var(--ink)}
+.soc{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);transition:.2s}
+.soc:hover{background:var(--ink);color:var(--bg)}
+.redes{display:flex;gap:10px;justify-content:center}
+.wa{position:fixed;right:clamp(16px,3vw,28px);bottom:clamp(16px,3vw,28px);z-index:40;width:60px;height:60px;border-radius:50%;background:var(--ink);color:#0c0c0e;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.55);transition:transform .25s}
+.wa:hover{transform:scale(1.07)}
+.wa svg{width:30px;height:30px}
+footer .wrap{flex-direction:column;justify-content:center;text-align:center}
 </style>
+</head>
+<body>
 <div class="cabecera solid" id="cabecera">
   <nav aria-label="Principal">
     <div class="wrap">
@@ -97,33 +128,6 @@ nav .btn{min-height:42px;padding:0 20px;font-size:15px}
     </div>
   </nav>
 </div>
-<style>
-[hidden]{display:none!important}
-.filtros{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:30px}
-.filtros button{min-height:40px;padding:0 18px;border-radius:999px;border:1.5px solid #55535a;background:transparent;color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}
-.filtros button.on{background:var(--ink);color:#0c0c0e;border-color:var(--ink)}
-.ropa{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:30px}
-.prenda{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
-.prenda .im{aspect-ratio:4/5;background:#ece8e0}
-.prenda .im img{width:100%;height:100%;object-fit:cover}
-.prenda .tx{padding:16px 18px 18px;display:flex;flex-direction:column;gap:4px;flex:1}
-.prenda .tp{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
-.prenda h3{font-size:22px}
-.prenda .pr{font-family:"DM Serif Display",serif;font-size:24px}
-.prenda .dt{font-size:14px;color:var(--soft);margin:0;flex:1}
-.prenda .go{margin-top:10px;align-self:flex-start;font-size:14px;font-weight:600;color:var(--ink);text-decoration:none;padding:9px 16px;border:1.5px solid #55535a;border-radius:999px;transition:background .2s,color .2s}
-.prenda .go:hover{background:var(--ink);color:var(--bg)}
-@media(max-width:980px){.ropa{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:700px){.ropa{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.prenda .tx{padding:12px}.prenda h3{font-size:18px}.prenda .pr{font-size:20px}.prenda .go{padding:8px 14px;font-size:13px}.wa-l{display:none}}
-</style>
-<style>
-.tienda-top{padding-top:clamp(120px,14vw,170px)}
-.vacio{text-align:center;color:var(--soft);margin:40px auto 0;max-width:520px;padding:34px 24px;border:1px dashed var(--line);border-radius:20px}
-.vacio .btn{margin-top:18px}
-.volver{display:inline-flex;margin-top:40px;color:var(--soft);font-size:15px;text-decoration:none}
-.volver:hover{color:var(--ink)}
-.nota-t{text-align:center;color:var(--soft);font-size:14px;margin:34px 0 0}
-</style>
 <main class="band tienda-top" id="tienda">
   <div class="wrap">
     <div class="center">
@@ -140,18 +144,6 @@ nav .btn{min-height:42px;padding:0 20px;font-size:15px}
     <div class="center"><a class="volver" href="./">&larr; Volver a la barbería</a></div>
   </div>
 </main>
-<style>
-footer{background:#08080a;border-top:1px solid rgba(255,255,255,.06);padding:44px max(5vw,16px) 96px;color:var(--soft);font-size:14px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:20px 32px;justify-content:space-between;align-items:center}
-footer a{color:var(--ink)}
-.soc{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);transition:.2s}
-.soc:hover{background:var(--ink);color:var(--bg)}
-.redes{display:flex;gap:10px;justify-content:center}
-.wa{position:fixed;right:clamp(16px,3vw,28px);bottom:clamp(16px,3vw,28px);z-index:40;width:60px;height:60px;border-radius:50%;background:var(--ink);color:#0c0c0e;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.55);transition:transform .25s}
-.wa:hover{transform:scale(1.07)}
-.wa svg{width:30px;height:30px}
-footer .wrap{flex-direction:column;justify-content:center;text-align:center}
-</style>
 <footer>
   <div class="wrap">
     <a class="brand" href="./"><img src="img/logo.png" alt="">Caballeros Norte</a>
