@@ -29,7 +29,8 @@ Sube la foto nueva a la carpeta `img/` con **exactamente** este nombre (en minú
 | Camilo | `camilo.jpg` |
 | Jhoan | `jhoan.jpg` |
 | Pablo | `pablo.jpg` |
-| Trabajos (galería, la primera sale grande) | `trabajos/corte-1.jpg` a `trabajos/corte-9.jpg` |
+| Trabajos en el inicio (las 5 mejores, la primera sale grande) | `trabajos/corte-16.jpg` a `trabajos/corte-20.jpg` |
+| Ver más diseños (todas, de la más nueva a la más vieja) | `trabajos/corte-1.jpg` a `trabajos/corte-28.jpg` |
 | Foto de "Te esperamos" | `sillas-vacias.jpg` |
 | Vista previa al compartir el link | `vista-previa.jpg` (1200 × 630) |
 | Prendas de la tienda | `ropa/prenda-1.jpg` a `ropa/prenda-9.jpg` (solo para cargarlas la primera vez; después Pablo sube desde su link) |
