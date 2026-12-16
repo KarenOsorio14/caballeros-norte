@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_CO">
 <meta property="og:title" content="Caballeros Norte · Barbershop en Popayán">
-<meta property="og:description" content="Cortes con diseño, barba y mascarilla en Bello Horizonte. Todos los días de 9 a. m. a 9 p. m. Reserva por WhatsApp.">
+<meta property="og:description" content="Cortes con diseño, barba y mascarilla en Bello Horizonte. Todos los días de 9 a. m. a 9 p. m. Reserva en línea.">
 <meta property="og:url" content="https://caballerosnorte.tech/">
 <meta property="og:image" content="https://caballerosnorte.tech/img/vista-previa.jpg">
 <meta property="og:image:width" content="1200">
@@ -260,6 +260,7 @@ footer .wrap{flex-direction:column;justify-content:center;text-align:center}
  .btn.grande{font-size:16px}
  .prenda h3{font-size:16px}
  .prenda .go{font-size:14px}
+ .prenda .pr{font-size:24px}
 }
 
 @media(max-width:760px){
@@ -276,6 +277,16 @@ footer .wrap{flex-direction:column;justify-content:center;text-align:center}
  .banner h2{font-size:36px}
  .stamp{font-size:14px}
  .stamp.gift{font-weight:400;font-size:16px}
+}
+
+/* Retoques del 15 dic */
+.visit .acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:440px}
+@media(max-width:760px){
+ .foto{padding-top:40px}
+ .resenas{padding-bottom:24px}
+ #visitanos{padding-top:32px}
+ .visit .acts{grid-template-columns:1fr;max-width:none}
+ .resenas .acts{display:grid;grid-template-columns:1fr;max-width:340px;margin-inline:auto}
 }
 </style>
 </head>
@@ -318,7 +329,7 @@ footer .wrap{flex-direction:column;justify-content:center;text-align:center}
   <div class="datos">
     <div><span>Dónde</span><b><a href="https://www.google.com/maps/search/?api=1&query=Caballeros+Norte&query_place_id=ChIJySmZ1YMFMI4R8PTfSGgdZjU" target="_blank" rel="noopener" style="color:inherit;text-underline-offset:4px">Calle 67 Norte # 17-06, Bello Horizonte</a></b></div>
     <div><span>Horario</span><b>Todos los días, 9 a. m. a 9 p. m.</b><small class="ahora"><span class="dot" id="dot"></span><span id="estado"></span></small></div>
-    <div><span>Reservas</span><b id="dato-reserva">Instagram @caballerosnorte_barber</b></div>
+    <div><span>Reservas</span><b><a href="reservar.html" style="color:inherit;text-underline-offset:4px">En línea, al instante</a></b></div>
   </div>
 </div>
 
@@ -326,7 +337,7 @@ footer .wrap{flex-direction:column;justify-content:center;text-align:center}
   <div class="wrap">
     <div class="center rise">
       <h2>Servicios</h2>
-      <p class="sub">Todo corte incluye cejas y diseño. Escoge el tuyo y reserva por mensaje.</p>
+      <p class="sub">Todo corte incluye cejas y diseño. Escoge el tuyo y reserva en línea.</p>
     </div>
     <ul class="menu" id="cards"></ul>
   </div>
@@ -343,7 +354,7 @@ footer .wrap{flex-direction:column;justify-content:center;text-align:center}
         <b class="big">$15.000</b>
         <h3>Martes de estudiantes</h3>
         <p>Tu corte a $15.000 mostrando tu carné de estudiante o una foto con el uniforme. Los extras como barba o mascarilla van aparte.</p>
-        <a class="go js-promo" data-msg="Hola, quiero reservar el martes de estudiantes" href="#visitanos">Reservar mi martes</a>
+        <a class="go" href="reservar.html?servicio=Corte">Reservar mi martes</a>
       </article>
       <article class="promo rise">
         <span class="tag">Tarjeta Caballero</span>
@@ -444,10 +455,10 @@ footer .wrap{flex-direction:column;justify-content:center;text-align:center}
       <div class="facts">
         <div><span>Dirección</span><b>Calle 67 Norte # 17-06, Local 4, Bello Horizonte, Popayán</b></div>
         <div><span>Horario</span><b>Lunes a domingo, 9:00 a. m. a 9:00 p. m.</b></div>
-        <div><span>Reservas</span><b id="wa-text">Por mensaje en Instagram</b></div>
+        <div><span>Reservas</span><b>En línea, con confirmación al instante</b></div>
       </div>
       <div class="acts">
-        <a class="btn js-reservar" href="https://www.instagram.com/caballerosnorte_barber/" target="_blank" rel="noopener">Escribir para reservar</a>
+        <a class="btn" href="reservar.html">Reservar turno</a>
         <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Caballeros+Norte&query_place_id=ChIJySmZ1YMFMI4R8PTfSGgdZjU" target="_blank" rel="noopener">Cómo llegar</a>
       </div>
     </div>
@@ -468,7 +479,7 @@ footer .wrap{flex-direction:column;justify-content:center;text-align:center}
     <span>© 2026 Caballeros Norte · Popayán</span>
   </div>
 </footer>
-<a class="wa js-reservar" href="#visitanos" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.1-.3z"/></svg></a>
+<a class="wa js-reservar" href="https://wa.me/573124273157" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.1-.3z"/></svg></a>
 
 <script>
 // Sistema de la barbería (Google Apps Script): de ahí sale el Top 5. La tienda está en tienda.html.
@@ -499,9 +510,8 @@ const PREMIO = '';  // Ej: 'un corte gratis cada mes de enero'. Si está vacío,
 
   document.querySelectorAll('.js-promo').forEach(a => { a.href = enlace(a.dataset.msg); a.target = '_blank'; a.rel = 'noopener'; });
   document.querySelectorAll('.js-reservar').forEach(a => {
-    a.href = enlace('Hola, quiero reservar un turno en Caballeros Norte'); a.target = '_blank'; a.rel = 'noopener';
+    a.href = enlace('Hola, Caballeros Norte. Tengo una pregunta.'); a.target = '_blank'; a.rel = 'noopener';
   });
-  if (WHATSAPP) $('wa-text').textContent = 'Por WhatsApp al ' + WHATSAPP.slice(2).replace(/(\d{3})(\d{3})(\d{4})/, '$1 $2 $3');
 
   // Mapa: se carga en la página publicada; dentro de vistas previas se queda la tarjeta de dirección
   const MAPA = 'https://www.google.com/maps?q=2.487824,-76.568259&z=18&output=embed';
@@ -554,7 +564,6 @@ const PREMIO = '';  // Ej: 'un corte gratis cada mes de enero'. Si está vacío,
     window.addEventListener('scroll', mirar, {passive:true}); mirar();
   }
 
-  if (WHATSAPP) $('dato-reserva').textContent = 'WhatsApp ' + WHATSAPP.replace(/^57/, '').replace(/(\d{3})(\d{3})(\d{4})/, '$1 $2 $3');
 }
 
   {

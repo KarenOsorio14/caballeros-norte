@@ -1,53 +1,88 @@
 # Caballeros Norte Barbershop
 
-Página web de Caballeros Norte, barbería en Bello Horizonte, norte de Popayán.
+Página web y sistema de gestión para Caballeros Norte, una barbería real del barrio Bello Horizonte, en el norte de Popayán (Colombia).
+
+**En línea:** [caballerosnorte.tech](https://caballerosnorte.tech)
 
 Diseño y desarrollo: [Karen Osorio](https://github.com/KarenOsorio14)
 
-Es una página estática (HTML, CSS y JavaScript, sin base de datos), publicada en Cloudflare. Está separada a propósito del sistema de registro de cortes, que vive en Google, para que la página pública no sea una puerta de entrada a los datos del negocio.
+![Inicio en computador](docs/escritorio.jpg)
 
-## Qué tiene
+![Inicio, reservas y tienda en el celular](docs/celular.jpg)
 
-- Aviso de abierto o cerrado según la hora.
-- Portada a pantalla completa: primero las sillas vacías (`img/sillas-vacias.jpg`) y luego aparecen los barberos en las mismas sillas (`img/sillas-equipo.jpg`). Las dos fotos están alineadas para que el local no se mueva.
-- Menú transparente sobre la portada que se vuelve negro al bajar.
-- Banda de tijeras, máquinas, peines y navajas dibujadas que desfilan y se mueven.
-- Banda de foto "Tu silla te está esperando" (`img/equipo.jpg`).
-- Servicios con precios y botón para reservar con el servicio ya escrito en el mensaje.
-- Sección del equipo, que aparece sola cuando existen las fotos de los barberos.
-- Galería de trabajos, Tarjeta Caballero, mapa y datos de contacto.
+## El problema
 
-## Cómo cambiar las fotos
+La barbería atendía todo por WhatsApp e Instagram. Las reservas se perdían entre mensajes, las cuentas de cada barbero se hacían a mano al final del día y la tarjeta de fidelidad era de papel. Además, los clientes no tenían un lugar donde ver precios, horarios, trabajos o la ropa que se vende en el local.
 
-Sube la foto nueva a la carpeta `img/` con **exactamente** este nombre (en minúsculas, terminado en `.jpg`). Si ya existe, reemplázala.
+## Lo que hice
 
-| Foto | Nombre del archivo |
+**Página pública** (este repositorio)
+
+- Inicio con la foto del local y del equipo, servicios con precios, promociones, galería de cortes, mapa y aviso de abierto o cerrado según la hora de Bogotá.
+- **Reservas en línea:** el cliente elige servicio, barbero (o "cualquiera"), día y hora, y la reserva queda confirmada al instante. Solo se muestran los turnos libres, y al final puede agregar la cita a su calendario.
+- **Tienda:** las prendas las sube el dueño desde su celular, con nombre, precio, tallas y colores. El fondo de la foto se quita automáticamente en el navegador al subirla.
+- **Top 5 del año:** los clientes que más tarjetas de fidelidad llenan, mostrados solo con nombre e inicial y con su permiso.
+- Galería completa de trabajos con visor a pantalla completa.
+
+**Sistema interno** (Google Apps Script sobre Google Sheets, en un proyecto privado)
+
+- Registro de cada corte desde el celular de cada barbero, con el reparto de la plata calculado solo.
+- Tarjeta de fidelidad digital: el sexto corte va a mitad de precio, y cada cliente puede ver sus sellos desde un link propio.
+- Agenda de reservas por día para los barberos, con botón para recordarle al cliente por WhatsApp y para cancelar.
+- Correos automáticos: aviso de cada reserva nueva, lista del día cada mañana y resumen de cuentas cada noche.
+
+## Arquitectura
+
+```
+Navegador ──► Cloudflare Pages (HTML, CSS y JS estáticos, este repo)
+                │
+                │  fetch: turnos libres, prendas, Top 5 (solo datos públicos)
+                │  POST: nueva reserva
+                ▼
+          Google Apps Script (API) ──► Google Sheets (datos del negocio)
+                                   └─► Google Drive (fotos de la tienda)
+```
+
+- **La página pública no guarda nada.** No tiene base de datos ni claves. Todo lo privado (cortes, plata, celulares de clientes) vive en Google, detrás de una clave, y nunca se envía a la página.
+- **Reservas a prueba de errores:** el servidor vuelve a validar todo lo que manda el navegador (celular colombiano, servicio, fecha dentro del rango y turno libre). Usa un candado para que dos personas no puedan tomar el mismo turno al mismo tiempo, limita los intentos por número y tiene un campo trampa contra bots.
+- **Sin dependencias ni compilación:** HTML, CSS y JavaScript sin framework. La página carga rápido en datos móviles, y el dueño puede cambiar fotos desde GitHub sin instalar nada.
+- **Lógica probada:** las reglas de negocio (reparto, sellos, turnos libres, validación de reservas) son funciones puras, probadas con Node antes de subirlas a Apps Script.
+
+## Decisiones de diseño
+
+- **Fotos reales del local, sin filtros.** La página tenía que parecerse a la barbería de verdad, no a una plantilla.
+- **Pensada primero para el celular,** porque ahí llega casi toda la gente (desde Instagram, TikTok y WhatsApp). Usa una escala fija de tamaños de letra y botones de mínimo 44 px de alto.
+- **Dos tipografías:** DM Serif Display para títulos y precios, Inter para el texto.
+- **SEO local:** datos estructurados `BarberShop` (schema.org), sitemap, vista previa para WhatsApp y enlaces directos a la ficha de Google Maps para reseñas y para llegar.
+
+## Tecnologías
+
+HTML · CSS · JavaScript · Google Apps Script · Google Sheets · Google Drive · Cloudflare Pages · @imgly/background-removal · Playwright (pruebas visuales) · Node (pruebas de lógica)
+
+---
+
+## Mantenimiento
+
+### Cambiar fotos
+
+Sube la foto nueva a `img/` con **exactamente** este nombre (en minúsculas, terminado en `.jpg`). Si ya existe, reemplázala.
+
+| Foto | Archivo |
 |---|---|
-| Portada: sillas vacías (horizontal) | `sillas-vacias.jpg` |
-| Portada: los barberos en las mismas sillas (mismo punto y encuadre) | `sillas-equipo.jpg` |
+| Portada: sillas vacías | `sillas-vacias.jpg` (y `.webp`) |
+| Portada: los barberos en las mismas sillas | `sillas-equipo.jpg` (y `.webp`) |
 | Banda "Tu silla te está esperando" | `equipo.jpg` |
-| Camilo | `camilo.jpg` |
-| Jhoan | `jhoan.jpg` |
-| Pablo | `pablo.jpg` |
-| Trabajos en el inicio (las 5 mejores, la primera sale grande) | `trabajos/corte-16.jpg` a `trabajos/corte-20.jpg` |
-| Ver más diseños (todas, de la más nueva a la más vieja) | `trabajos/corte-1.jpg` a `trabajos/corte-28.jpg` |
-| Foto de "Te esperamos" | `sillas-vacias.jpg` |
+| Barberos | `camilo.jpg`, `jhoan.jpg`, `pablo.jpg` |
+| Trabajos en el inicio (la primera sale grande) | `trabajos/corte-16.jpg` a `trabajos/corte-20.jpg` |
+| Ver más diseños (todas) | `trabajos/corte-1.jpg` a `trabajos/corte-28.jpg` |
 | Vista previa al compartir el link | `vista-previa.jpg` (1200 × 630) |
-| Prendas de la tienda | `ropa/prenda-1.jpg` a `ropa/prenda-9.jpg` (solo para cargarlas la primera vez; después Pablo sube desde su link) |
 
-Antes de subirlas, conviene achicarlas a unos 1200 px de ancho (por ejemplo en squoosh.app) para que la página cargue rápido en el celular.
+Conviene achicarlas antes a unos 1200 px de ancho (por ejemplo, en squoosh.app). Para subirlas en GitHub: carpeta `img` → **Add file → Upload files** → **Commit changes**. Cloudflare publica el cambio en uno o dos minutos.
 
-En GitHub: entra a la carpeta `img`, **Add file → Upload files**, arrastra las fotos y **Commit changes**. Cloudflare publica el cambio solo en uno o dos minutos.
+### Cambiar datos
 
-## Cómo cambiar datos
+Al final de `index.html`, dentro de `<script>`, están `WHATSAPP`, `ABRE` y `CIERRA` (horario), `PREMIO` (premio del Top 5), `RESENA` y `MAPA`. Los servicios y precios están en `index.html` y en `reservar.html`, y también en el sistema interno, que es el que valida las reservas.
 
-Todo está al final de `index.html`, dentro de `<script>`:
+### Publicación
 
-- `WHATSAPP`: el número con indicativo y sin espacios, por ejemplo `'573001234567'`. Con eso todos los botones de reservar abren WhatsApp.
-- `SERVICIOS`: nombres, precios y descripciones.
-- `EQUIPO`: nombres de los barberos y su foto.
-- `ABRE` y `CIERRA`: el horario para el aviso de abierto o cerrado.
-
-## Publicación (Cloudflare)
-
-Workers & Pages → Crear → Pages → Conectar con Git → este repositorio. Sin framework, sin comando de compilación, carpeta de salida `/`. Cada cambio en GitHub se publica solo.
+Cloudflare Pages conectado a este repositorio, rama `main`, sin framework y sin comando de compilación. Cada cambio se publica solo. El dominio `caballerosnorte.tech` está en Cloudflare.

@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_CO">
 <meta property="og:title" content="Trabajos · Caballeros Norte">
-<meta property="og:description" content="Cortes con diseño, barba y mascarilla en Bello Horizonte. Todos los días de 9 a. m. a 9 p. m. Reserva por WhatsApp.">
+<meta property="og:description" content="Cortes con diseño, barba y mascarilla en Bello Horizonte. Todos los días de 9 a. m. a 9 p. m. Reserva en línea.">
 <meta property="og:url" content="https://caballerosnorte.tech/trabajos.html">
 <meta property="og:image" content="https://caballerosnorte.tech/img/vista-previa.jpg">
 <meta property="og:image:width" content="1200">
@@ -142,6 +142,7 @@ footer .wrap{flex-direction:column;justify-content:center;text-align:center}
  .btn.grande{font-size:16px}
  .prenda h3{font-size:16px}
  .prenda .go{font-size:14px}
+ .prenda .pr{font-size:24px}
 }
 </style>
 </head>
@@ -201,7 +202,7 @@ footer .wrap{flex-direction:column;justify-content:center;text-align:center}
     </div>
     <div class="center fin">
       <p>¿Te gustó alguno? Muéstrale la foto a tu barbero.</p>
-      <a class="btn js-wa" href="./#visitanos">Reservar por WhatsApp</a>
+      <a class="btn" href="reservar.html">Reservar turno</a>
       <p class="redes-t">Más cortes en <a href="https://www.instagram.com/caballerosnorte_barber/" target="_blank" rel="noopener">Instagram</a> y <a href="https://www.tiktok.com/@barber_norte5" target="_blank" rel="noopener">TikTok</a>.</p>
       <a class="volver" href="./">&larr; Volver a la barbería</a>
     </div>
@@ -228,7 +229,7 @@ footer .wrap{flex-direction:column;justify-content:center;text-align:center}
 const WHATSAPP = '573124273157';  // el mismo número de index.html
 {
   const enlace = msg => 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(msg);
-  document.querySelectorAll('.js-wa').forEach(a => { a.href = enlace('Hola, vi los trabajos de Caballeros Norte y quiero reservar un turno.'); a.target = '_blank'; a.rel = 'noopener'; });
+  document.querySelectorAll('.js-wa').forEach(a => { a.href = enlace('Hola, vi los trabajos de Caballeros Norte y tengo una pregunta.'); a.target = '_blank'; a.rel = 'noopener'; });
   // Visor: abre la foto en grande y deja pasar con flechas o deslizando
   const fotos = [...document.querySelectorAll('.foto-t img')].map(i => i.getAttribute('src'));
   const visor = document.getElementById('visor'), img = document.getElementById('visorImg');
