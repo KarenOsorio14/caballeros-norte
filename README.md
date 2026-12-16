@@ -29,12 +29,10 @@ Sube la foto nueva a la carpeta `img/` con **exactamente** este nombre (en minú
 | Camilo | `camilo.jpg` |
 | Jhoan | `jhoan.jpg` |
 | Pablo | `pablo.jpg` |
-| Servicio: corte | `trabajo1.jpg` |
-| Servicio: corte y mascarilla | `barbero2.jpg` |
-| Servicio: corte y barba | `barbero1.jpg` |
-| Servicio: combo completo | `trabajo6.jpg` |
-| Galería | `trabajo1.jpg` a `trabajo6.jpg`, `corte.jpg`, `barbero2.jpg` |
-| Foto de "Te esperamos" | `local.jpg` |
+| Trabajos (galería, la primera sale grande) | `trabajos/corte-1.jpg` a `trabajos/corte-9.jpg` |
+| Foto de "Te esperamos" | `sillas-vacias.jpg` |
+| Vista previa al compartir el link | `vista-previa.jpg` (1200 × 630) |
+| Prendas de la tienda | `ropa/prenda-1.jpg` a `ropa/prenda-9.jpg` (solo para cargarlas la primera vez; después Pablo sube desde su link) |
 
 Antes de subirlas, conviene achicarlas a unos 1200 px de ancho (por ejemplo en squoosh.app) para que la página cargue rápido en el celular.
 
