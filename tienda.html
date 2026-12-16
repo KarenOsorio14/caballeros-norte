@@ -108,6 +108,24 @@ footer a{color:var(--ink)}
 .wa:hover{transform:scale(1.07)}
 .wa svg{width:30px;height:30px}
 footer .wrap{flex-direction:column;justify-content:center;text-align:center}
+
+/* Escala de letra en celular: 12 etiquetas · 14 secundario · 16 texto · 18 títulos de tarjeta · 24/28/36/44 títulos serif */
+.dia b,.hora b{font-weight:600}
+@media(max-width:820px){
+ nav ul{justify-content:flex-start;gap:0;padding:96px 24px 32px}
+ nav ul li{border-bottom:1px solid rgba(255,255,255,.08)}
+ nav ul a{font-size:28px;font-weight:400;line-height:1.2;padding:16px 0}
+ nav ul li.reservar-m{border-bottom:0;margin-top:28px}
+ nav ul li.reservar-m a{display:flex;justify-content:center;width:100%;font-size:16px;min-height:54px;padding:0 24px}
+}
+@media(max-width:760px){
+ .sub,.banner p,.detalle{font-size:16px}
+ .volver{font-size:14px}
+ .priv{font-size:14px}
+ .btn.grande{font-size:16px}
+ .prenda h3{font-size:16px}
+ .prenda .go{font-size:14px}
+}
 </style>
 </head>
 <body>
