@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_CO">
 <meta property="og:title" content="Reserva tu turno · Caballeros Norte">
-<meta property="og:description" content="Cortes con diseño, barba y mascarilla en Bello Horizonte. Todos los días de 8 a. m. a 9 p. m. Reserva por WhatsApp.">
+<meta property="og:description" content="Cortes con diseño, barba y mascarilla en Bello Horizonte. Todos los días de 9 a. m. a 9 p. m. Reserva por WhatsApp.">
 <meta property="og:url" content="https://caballerosnorte.tech/reservar.html">
 <meta property="og:image" content="https://caballerosnorte.tech/img/vista-previa.jpg">
 <meta property="og:image:width" content="1200">
@@ -297,7 +297,7 @@ const WHATSAPP = '573124273157';  // el mismo número de index.html
     $('detalle').textContent = d.nombre + ', tu ' + d.servicio.toLowerCase() + ' con ' + d.barbero + ' es el ' + dia + ' a las ' + hora12 + ' (código ' + d.id + ')';
     const utc = (f, min) => { const t = Date.UTC(+f.slice(0, 4), +f.slice(5, 7) - 1, +f.slice(8, 10), H + 5, M + min); return new Date(t).toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z'; };
     $('calendario').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(d.servicio + ' en Caballeros Norte') +
-      '&dates=' + utc(d.fecha, 0) + '/' + utc(d.fecha, 45) + '&location=' + encodeURIComponent('Calle 67 Norte # 17-06, Local 4, Bello Horizonte, Popayán') +
+      '&dates=' + utc(d.fecha, 0) + '/' + utc(d.fecha, 40) + '&location=' + encodeURIComponent('Calle 67 Norte # 17-06, Local 4, Bello Horizonte, Popayán') +
       '&details=' + encodeURIComponent('Con ' + d.barbero + '. Código ' + d.id + '. Si no puedes ir, avisa por WhatsApp al 312 427 3157.');
     $('avisar').href = enlace('Hola, reservé por la página: ' + d.servicio + ' con ' + d.barbero + ', ' + dia + ' a las ' + hora12 + '. A nombre de ' + d.nombre + ' (código ' + d.id + ').');
     $('form').hidden = true; $('listo').hidden = false; window.scrollTo({ top: 0, behavior: 'smooth' });
